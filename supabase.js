@@ -1,6 +1,6 @@
 // === НАСТРОЙКИ: вставь СВОИ значения из панели Supabase (Settings → API) ===
-const SUPABASE_URL = 'https://xumyjbblfxmlpkmicjnah.supabase.co';
-const SUPABASE_KEY = 'ВСТАВЬ_PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://undldkhhxrnzfbtfshij.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3HCBN82sw-hD6STJJqldIQ_ZVxPTWnP';
 
 const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
