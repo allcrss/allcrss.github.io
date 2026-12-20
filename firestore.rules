@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// Firebase console → Firestore Database → Rules.
+// Тестовый режим для учебного демо: чтение и запись открыты.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{doc} {
+      allow read, write: if true;
+    }
+    match /admins/{email} {
+      allow read: if true;
+    }
+    match /push_tokens/{doc} {
+      allow read, write: if true;
+    }
+  }
+}
