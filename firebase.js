@@ -5,7 +5,8 @@ const db = firebase.firestore();
 const auth = firebase.auth();
 
 // VAPID key из консоли Firebase (Cloud Messaging → Web Push certificates)
-const VAPID_KEY = 'ВСТАВЬ_VAPID_KEY';
+const VAPID_KEY =
+  'BBOYxBfiOCcTfVbG3XR2VzIbSgBctnN8O_wtSEcqHdBaOuWuZ8GMiLl01DUSbEO91w3WPu_OdtEA8zrIA8icHcc';
 
 let sortCol = 'username';
 let sortAsc = true;
