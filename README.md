@@ -31,7 +31,7 @@
 create table if not exists admins (
   email text primary key
 );
-insert into admins (email) values ('твой@email') on conflict do nothing;
+insert into admins (email) values ('admin@example.com') on conflict do nothing;
 
 alter table admins enable row level security;
 drop policy if exists "read admins" on admins;

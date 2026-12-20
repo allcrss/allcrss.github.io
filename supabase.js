@@ -1,4 +1,4 @@
-// === НАСТРОЙКИ: вставь СВОИ значения из панели Supabase (Settings → API) ===
+// Настройки Supabase: Project URL и publishable key (панель проекта → Settings → API)
 const SUPABASE_URL = 'https://undldkhhxrnzfbtfshij.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_3HCBN82sw-hD6STJJqldIQ_ZVxPTWnP';
 

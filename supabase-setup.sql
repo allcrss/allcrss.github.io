@@ -25,11 +25,11 @@ create policy "authenticated delete users" on users
 alter publication supabase_realtime add table users;
 alter table users replica identity full;
 
--- Таблица ролей: впиши свой email, чтобы увидеть кнопку удаления
+-- Таблица ролей: email администратора (включает кнопку удаления для этой роли)
 create table if not exists admins (
   email text primary key
 );
-insert into admins (email) values ('замени-на-свой@email') on conflict do nothing;
+insert into admins (email) values ('admin@example.com') on conflict do nothing;
 
 alter table admins enable row level security;
 drop policy if exists "read admins" on admins;

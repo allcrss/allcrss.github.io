@@ -1,4 +1,4 @@
-// === НАСТРОЙКИ: вставь СВОЙ конфиг из консоли Firebase (Project settings → Your apps) ===
+// Конфигурация Firebase-проекта (консоль → Project settings → Your apps)
 const firebaseConfig = {
   apiKey: 'AIzaSyBqJARnQ2N_29kxWVn_ACVOQTvfW7I-Rlo',
   authDomain: 'clge-74387.firebaseapp.com',
