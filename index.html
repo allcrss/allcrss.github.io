@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мой сайт — Supabase демо</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 720px; margin: 0 auto; }
+    h1 { border-bottom: 2px solid #eee; padding-bottom: 8px; }
+    h2 { margin-top: 0; }
+    .box { border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-bottom: 20px; background: #fafafa; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 4px; font-weight: 500; }
+    input { padding: 8px 10px; width: 300px; max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+    input[type="button"] { padding: 10px 20px; cursor: pointer; background: #3ec07f; color: white; border: none; border-radius: 4px; }
+    input[type="button"]:hover { opacity: 0.9; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 4px; white-space: pre-wrap; }
+    .user-row { padding: 8px; border-bottom: 1px solid #e5e5e5; }
+    .user-row:last-child { border-bottom: none; }
+    .del { background: #d9534f; color: #fff; border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer; margin-left: 10px; }
+    select { padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; }
+    a.btn { display: inline-block; padding: 10px 16px; background: #007bff; color: #fff; text-decoration: none; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Привет! Это мой сайт на GitHub Pages</h1>
+  <p>Демо: запись (insert) и чтение (select) таблицы <code>users</code> в Supabase с realtime-обновлением списка.</p>
+  <p><a class="btn" href="firebase.html">Аналог на Firebase →</a></p>
+
+  <div class="box">
+    <h2>Регистрация (insert в users)</h2>
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Например: my_user_123" />
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Придумайте пароль" />
+    </div>
+    <input type="button" id="btnReg" value="Регистрация" />
+    <pre id="regResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>Авторизация (sign in / sign up)</h2>
+    <div class="form-group">
+      <label for="authEmail">Email</label>
+      <input type="text" id="authEmail" placeholder="user@mail.com" />
+    </div>
+    <div class="form-group">
+      <label for="authPassword">Password</label>
+      <input type="password" id="authPassword" placeholder="Пароль" />
+    </div>
+    <input type="button" id="btnSignIn" value="Войти" />
+    <input type="button" id="btnSignUp" value="Зарегистрироваться" />
+    <pre id="authResult"></pre>
+    <div id="authStatus" style="margin-top: 10px; font-weight: 500;">Не авторизован</div>
+    <input type="button" id="btnSignOut" value="Выйти" />
+  </div>
+
+  <div class="box">
+    <h2>Управление списком</h2>
+    <label for="sortCol">Сортировка по столбцу</label>
+    <select id="sortCol">
+      <option value="id">id</option>
+      <option value="username">username</option>
+      <option value="password">password</option>
+    </select>
+    <input type="button" id="sortDir" value="↑ по возрастанию" />
+  </div>
+
+  <div class="box">
+    <h2>Вход через провайдеры</h2>
+    <input type="button" id="btnGithub" value="Войти через GitHub" />
+    <input type="button" id="btnGoogle" value="Войти через Google" />
+    <input type="button" id="btnApple" value="Войти через Apple" />
+    <pre id="oauthResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>Пользователи в БД (select + realtime)</h2>
+    <div id="usersList">Загрузка…</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+</body>
+</html>
