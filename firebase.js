@@ -26,6 +26,14 @@ auth.onAuthStateChanged(async (user) => {
     // роль admin: в коллекции admins есть документ с id = email
     const adm = await db.collection('admins').doc(user.email).get();
     isAdmin = adm.exists;
+    // админ автоматически подписан на топик admins (пуш о новых регистрациях)
+    if (isAdmin) {
+      try {
+        await messaging.subscribeToTopic('admins');
+      } catch (e) {
+        console.error('admins topic:', e.message);
+      }
+    }
     // код устройства сохраняем в БД после авторизации (google/git/email)
     if (pushRegistration) {
       pushToken = await messaging.getToken({
@@ -84,6 +92,12 @@ async function signUp() {
       document.getElementById('authEmail').value.trim(),
       document.getElementById('authPassword').value
     );
+    // событие для пуша админу: серверный воркфлоу его подхватит
+    await db.collection('signup_events').add({
+      email: document.getElementById('authEmail').value.trim(),
+      source: 'web',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    });
     out.textContent = 'Регистрация прошла!';
   } catch (e) {
     out.textContent = 'Ошибка: ' + e.message;
