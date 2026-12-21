@@ -26,14 +26,8 @@ auth.onAuthStateChanged(async (user) => {
     // роль admin: в коллекции admins есть документ с id = email
     const adm = await db.collection('admins').doc(user.email).get();
     isAdmin = adm.exists;
-    // админ автоматически подписан на топик admins (пуш о новых регистрациях)
-    if (isAdmin) {
-      try {
-        await messaging.subscribeToTopic('admins');
-      } catch (e) {
-        console.error('admins topic:', e.message);
-      }
-    }
+    // на вебе в compat SDK нет топиков — сервер шлёт пуши админам напрямую
+    // по токенам из push_tokens, поэтому здесь ничего подписывать не нужно
     // код устройства сохраняем в БД после авторизации (google/git/email)
     if (pushRegistration) {
       pushToken = await messaging.getToken({
@@ -178,21 +172,32 @@ async function enablePush() {
     serviceWorkerRegistration: registration,
   });
   document.getElementById('pushToken').textContent = pushToken || '—';
-  await messaging.subscribeToTopic('news');
   await savePushToken();
-  out.textContent = 'Пуши включены, подписка на топик news оформлена';
+  out.textContent = 'Пуши включены, токен сохранён';
 }
 
 document.getElementById('btnPush').addEventListener('click', enablePush);
 
-// пуш при открытой странице
-messaging.onMessage((payload) => {
+// пуш при открытой странице: показываем уведомление сами (SDK не показывает)
+messaging.onMessage(async (payload) => {
   const out = document.getElementById('pushResult');
   out.textContent =
     'Входящее сообщение: ' +
     (payload.notification?.title ||
       payload.notification?.body ||
       JSON.stringify(payload));
+  const title = payload.notification?.title || 'Push';
+  const body = payload.notification?.body || '';
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (reg) {
+      await reg.showNotification(title, { body });
+    } else {
+      new Notification(title, { body });
+    }
+  } catch (e) {
+    console.error('notification:', e.message);
+  }
 });
 
 document.getElementById('btnReg').addEventListener('click', register);
