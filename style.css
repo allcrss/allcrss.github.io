@@ -1,0 +1,188 @@
+/* ================= Общая тема сайта ================= */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1e2433;
+  --muted: #6b7280;
+  --line: #e5e9f2;
+  --brand: #5b5bd6;
+  --brand2: #8b5cf6;
+  --danger: #e11d48;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ---------- шапка ---------- */
+.hero {
+  background: linear-gradient(120deg, #4f46e5, #7c3aed 55%, #a855f7);
+  color: #fff;
+  padding: 44px 20px 70px;
+  text-align: center;
+}
+.hero h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 0.3px; }
+.hero p { margin: 0 auto; max-width: 660px; opacity: 0.92; }
+.hero .chips {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.chip {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.28); }
+.chip.active { background: #fff; color: #4f46e5; font-weight: 600; }
+
+/* ---------- сетка карточек ---------- */
+main {
+  max-width: 980px;
+  margin: -36px auto 30px;
+  padding: 0 16px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  main { grid-template-columns: 1fr 1fr; }
+  .card.wide { grid-column: 1 / -1; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.07);
+  padding: 20px 22px;
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card h2 .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, var(--brand), var(--brand2));
+  display: inline-block;
+  flex: none;
+}
+.hint { color: var(--muted); font-size: 13px; margin: -8px 0 12px; }
+
+/* ---------- формы ---------- */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fbfcfe;
+  color: var(--ink);
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.15);
+}
+.form-group { margin-bottom: 12px; }
+
+input[type="button"], .btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(120deg, var(--brand), var(--brand2));
+  color: #fff;
+  transition: transform 0.05s, opacity 0.15s;
+  margin: 2px 6px 2px 0;
+  text-decoration: none;
+}
+input[type="button"]:hover, .btn:hover { opacity: 0.92; }
+input[type="button"]:active { transform: scale(0.98); }
+input[type="button"].ghost, .btn.ghost { background: #eef0ff; color: var(--brand); }
+input[type="button"].danger { background: var(--danger); }
+
+pre {
+  background: #0f172a;
+  color: #d7e0f4;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 10px 0 0;
+}
+pre:empty { display: none; }
+
+#authStatus {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eef0ff;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- список пользователей ---------- */
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.user-row:last-child { border-bottom: none; }
+.user-row b { color: var(--brand); }
+.del {
+  background: #ffe4e6;
+  color: var(--danger);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.del:hover { background: var(--danger); color: #fff; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 0 30px;
+}
