@@ -16,7 +16,7 @@
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  background: var(--bg);
+  background: #000 url('floral_bg.png') repeat;
   color: var(--ink);
   line-height: 1.5;
 }
@@ -25,7 +25,8 @@ body {
 .hero {
   background:
     radial-gradient(900px 300px at 50% -80px, rgba(34, 197, 94, 0.25), transparent 70%),
-    linear-gradient(120deg, #031b0e, #065f46 60%, #031b0e);
+    linear-gradient(rgba(3, 27, 14, 0.85), rgba(6, 95, 70, 0.85)),
+    url('floral_bg.png');
   color: #eafff3;
   padding: 44px 20px 70px;
   text-align: center;
